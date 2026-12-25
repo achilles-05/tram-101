@@ -34,7 +34,7 @@ function routeMap(onPick) {
 // Loop that only draws while the factory is on screen.
 function run(view) {
   let last = performance.now(), visible = true, slow = 0;
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe($("view"));
+  new IntersectionObserver((entries) => { visible = entries.at(-1).isIntersecting; }).observe($("view")); // several can arrive at once
   const frame = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
