@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tram 101: a small 3D tram factory</title>
+<meta name="description" content="Build one more tram in a made-up 3D factory. Its door arrives out of tolerance, and five jobs get it out. A student project, not connected with Alstom.">
+<meta property="og:title" content="Tram 101: a small 3D tram factory">
+<meta property="og:description" content="Alstom is building 100 trams in Dandenong. This is the 101st, in a made-up factory.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://achilles-05.github.io/tram-101/media/cover.jpg">
+<meta name="theme-color" content="#161c22">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/doto-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.js" } }</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#experiment">Skip to the experiment</a>
+
+<header class="top">
+  <a class="name" href="#factory" id="home">Tram 101</a>
+  <ol class="route" id="route" aria-label="Stops in the story"></ol>
+  <nav aria-label="Sections">
+    <a href="#experiment">Experiment</a>
+    <a href="#check">Reality check</a>
+    <a href="#behind">Report and video</a>
+  </nav>
+</header>
+
+<main>
+  <section class="stage" id="factory" aria-label="The factory">
+    <div class="view" id="view">
+      <canvas id="scene" role="img" aria-label="A 3D model of a tram factory with eight stations. Tram 101 is amber, the practice trams are white."></canvas>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+      <p class="made-up"><strong>Made-up factory.</strong> Every factory number is invented. Not connected with Alstom.</p>
+      <div class="caption" id="caption" hidden>
+        <p id="caption-text" role="status"></p>
+        <button type="button" id="skip-build">Skip</button>
+      </div>
+      <div class="replay" id="replay" hidden></div>
+    </div>
+
+    <div class="intro" id="intro">
+      <h1 class="led led-big">Tram 101</h1>
+      <p class="lead">Alstom is building 100 trams in Dandenong. This is the 101st, in a small factory I made up.</p>
+      <p>Its door will arrive out of tolerance. Getting the tram out takes five jobs, one from each cadet team.</p>
+      <div class="actions">
+        <button type="button" class="primary" id="start">Start building</button>
+        <a class="button" href="#experiment">Go to the experiment</a>
+      </div>
+      <p class="small">About two minutes. No login.</p>
+    </div>
+
+    <div class="panel" id="panel" hidden></div>
+  </section>
+
+  <section class="band" id="experiment" aria-labelledby="experiment-title">
+    <div class="wrap">
+      <h2 id="experiment-title">Which fix is worth the most?</h2>
+      <p class="lead">I gave the same five fixes to 150 made-up factories. Each factory has its own mix of faults, stock errors, slow work and late parts. The score is how many days late tram 100 rolls out.</p>
+      <div id="experiment-body"></div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="check" aria-labelledby="check-title">
+    <div class="wrap">
+      <p class="tag-real">Real dates</p>
+      <h2 id="check-title">Would a steady pace have predicted real trams?</h2>
+      <p class="lead">Everything above is made up. These three dates are real. They come from the E Class, the last 100-tram fleet built at Dandenong.</p>
+      <div id="check-body"></div>
+    </div>
+  </section>
+
+  <section class="band" id="behind" aria-labelledby="behind-title">
+    <div class="wrap">
+      <h2 id="behind-title">Report, video and code</h2>
+      <div class="behind">
+        <figure class="film">
+          <video id="film" controls preload="none" poster="media/cover.jpg" src="media/tram-101.mp4" aria-label="A short silent video of the project with captions on screen"></video>
+          <figcaption>The whole project in under 90 seconds. No sound, captions on screen.</figcaption>
+        </figure>
+        <div>
+          <ul class="links">
+            <li><a href="media/tram-101-report.pdf"><strong>Two-page report</strong><span>What I built, what came out, and what it cannot tell you (PDF)</span></a></li>
+            <li><a href="https://github.com/achilles-05/tram-101"><strong>Code on GitHub</strong><span>The model, its tests and this page</span></a></li>
+          </ul>
+          <h3>How it works</h3>
+          <p>A Python model built with SimPy runs the factory and saves the results. This page only replays them, so it needs no server. The trams are boxes and cylinders in Three.js. The parts database is SQLite, running in your browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>A student project. It is not connected with Alstom, Yarra Trams or the Victorian Government. The tram is an invented design, and every factory number on this page is made up. The only real figures are the E Class dates and the 100 trams being built in Dandenong.</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div id="print"></div>
+<noscript><p class="wrap">This page needs JavaScript to show the factory. The two-page report works without it: <a href="media/tram-101-report.pdf">open the PDF</a>.</p></noscript>
+</body>
+</html>
