@@ -1,0 +1,10 @@
+{
+  "real": true,
+  "note": "Real, public dates. To add more trams, look the dates up by hand and add a point here.",
+  "orders": "50 first, then 20, 10, 10 and 10",
+  "points": [
+    { "tram": 1, "date": "2013-06-28", "what": "Arrived in Melbourne on", "source": "Wikipedia, first arrival", "url": "https://en.wikipedia.org/wiki/E-class_Melbourne_tram" },
+    { "tram": 70, "date": "2018-10-10", "what": "In service by", "source": "Yarra Trams, tram 70", "url": "https://x.com/yarratrams/status/1049874394036793344" },
+    { "tram": 100, "date": "2021-10-01", "what": "Delivered by", "source": "Railway PRO, tram 100", "url": "https://www.railwaypro.com/wp/last-flexity-tram-delivered-to-melbourne/" }
+  ]
+}
